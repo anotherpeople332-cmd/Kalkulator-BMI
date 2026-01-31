@@ -1,0 +1,154 @@
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <style>
+       /* Reset dasar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f0f4f8;
+    color: #333;
+    padding: 40px 20px;
+}
+
+/* Kontainer utama */
+.container {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: 0 auto; /* biar tetap di tengah layar horizontal */
+}
+
+/* Label dan input */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Tombol */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Hasil BMI */
+#bmiResult {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Zona BMI */
+#zonaResult {
+    margin-top: 10px;
+}
+
+#zonaResult span {
+    padding: 8px 15px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    display: inline-block;
+}
+
+       
+        
+    </style>
+</head>
+<body>
+    <label for="weight">Berat badan (kg):</label>
+    <input type="number" id="weight" placeholder="Masukkan berat badan">
+    
+    <label for="height">Tinggi badan (cm):</label>
+    <input type="number" id="height" placeholder="Masukkan tinggi badan">
+    
+    <button onclick="kalku()">Hitung BMI</button>
+
+    <h3 id="bmiResult"></h3>
+    <p id="zonaResult"></p>
+
+    <script>
+        function kalku() {
+            
+            let tinggiCm = Number(document.getElementById('height').value);
+            let beratKg = Number(document.getElementById('weight').value);
+            
+            
+            if (!tinggiCm || !beratKg) {
+                document.getElementById('bmiResult').innerHTML = "Masukkan berat dan tinggi!";
+                return;
+            }
+            
+            
+            let tinggiNya = tinggiCm / 100;
+            let bmi = beratKg / (tinggiNya * tinggiNya);
+            let bmiBulat = bmi.toFixed(2);
+            
+            let zona, warna;
+            if (bmi < 18.5) {
+                zona = " KURUS";
+                warna = "yellow";
+            } else if (bmi < 25) {
+                zona = " IDEAL";
+                warna = "lightgreen";
+            } else if (bmi < 30) {
+                zona = " GEMUK ";
+                warna = "orange";
+            } else {
+                zona = " OBESITAS ";
+                warna = "red";
+
+
+
+
+            
+            }
+            
+           // Menampilkan hasilnya dari yang atas
+            document.getElementById('bmiResult').innerHTML = 
+                `BMI Anda: <strong>${bmiBulat}</strong>`;
+
+            document.getElementById('zonaResult').innerHTML = 
+                `<span style="background-color:${warna}; padding:5px; border-radius:5px;">
+                ${zona}</span>`;
+        }
+    </script>
+    <a href="regfrom.html">Kembali ke halaman registrasi</a>
+</body>
+</html>
